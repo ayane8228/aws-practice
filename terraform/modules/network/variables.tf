@@ -1,3 +1,8 @@
+variable "region" {
+  description = "リージョン"
+  type        = string
+}
+
 variable "vpc_name" {
   description = "VPC名"
   type        = string
@@ -14,7 +19,38 @@ variable "subnets" {
     cidr_block        = string
     availability_zone = string
     tier              = string
+    route_table_name  = string
   }))
+}
+
+variable "igw_name" {
+  description = "インターネットゲートウェイ名"
+  type        = string
+}
+
+variable "nat_gateways" {
+  description = "NATゲートウェイ名と配置先サブネット名"
+  type        = map(string)
+}
+
+variable "enable_nat_gateway" {
+  description = "NATゲートウェイを作成するか"
+  type        = bool
+  default     = true
+}
+
+variable "route_tables" {
+  description = "ルートテーブルの設定"
+  type = map(object({
+    route_type       = string
+    nat_gateway_name = optional(string)
+    s3_endpoint      = bool
+  }))
+}
+
+variable "default_route_cidr" {
+  description = "デフォルトルートの送信先CIDR"
+  type        = string
 }
 
 variable "common_tags" {
