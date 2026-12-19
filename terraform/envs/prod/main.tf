@@ -17,16 +17,16 @@ provider "aws" {
 module "network" {
   source = "../../modules/network"
 
-  region              = var.region
-  vpc_name            = var.vpc_name
-  vpc_cidr            = var.vpc_cidr
-  subnets             = var.subnets
-  igw_name            = var.igw_name
-  nat_gateways        = var.nat_gateways
-  enable_nat_gateway  = var.enable_nat_gateway
-  route_tables        = var.route_tables
-  default_route_cidr  = var.default_route_cidr
-  common_tags         = var.common_tags
+  region             = var.region
+  vpc_name           = var.vpc_name
+  vpc_cidr           = var.vpc_cidr
+  subnets            = var.subnets
+  igw_name           = var.igw_name
+  nat_gateways       = var.nat_gateways
+  enable_nat_gateway = var.enable_nat_gateway
+  route_tables       = var.route_tables
+  default_route_cidr = var.default_route_cidr
+  common_tags        = var.common_tags
 }
 
 # セキュリティ
