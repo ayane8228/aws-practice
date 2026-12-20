@@ -24,8 +24,10 @@ module "network" {
   igw_name           = var.igw_name
   nat_gateways       = var.nat_gateways
   enable_nat_gateway = var.enable_nat_gateway
+  nat_gateway_type   = var.nat_gateway_type
   route_tables       = var.route_tables
   default_route_cidr = var.default_route_cidr
+  s3_endpoint_type   = var.s3_endpoint_type
   common_tags        = var.common_tags
 }
 
