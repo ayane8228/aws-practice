@@ -57,3 +57,13 @@ variable "common_tags" {
   description = "共通タグ"
   type        = map(string)
 }
+
+variable "nat_gateway_type" {
+  description = "NATゲートウェイの種類"
+  type        = string
+}
+
+variable "s3_endpoint_type" {
+  description = "S3 VPCエンドポイントの種類"
+  type        = string
+}
