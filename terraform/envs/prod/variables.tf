@@ -73,3 +73,13 @@ variable "security_group_rules" {
     referenced_sg  = optional(string)
   }))
 }
+
+variable "nat_gateway_type" {
+  description = "NATゲートウェイの種類"
+  type        = string
+}
+
+variable "s3_endpoint_type" {
+  description = "S3 VPCエンドポイントの種類"
+  type        = string
+}
