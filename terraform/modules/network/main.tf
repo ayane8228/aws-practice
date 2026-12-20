@@ -48,7 +48,7 @@ resource "aws_nat_gateway" "main" {
 
   allocation_id     = aws_eip.nat[each.key].id
   subnet_id         = aws_subnet.main[each.value].id
-  connectivity_type = "public"
+  connectivity_type = var.nat_gateway_type 
 
   depends_on = [aws_internet_gateway.main]
 
