@@ -172,3 +172,9 @@ security_group_rules = {
     cidr_ipv4      = "0.0.0.0/0"
   }
 }
+
+# NATゲートウェイの種類
+nat_gateway_type = "public"
+
+# S3 VPCエンドポイントの種類
+s3_endpoint_type = "Gateway"
