@@ -105,7 +105,7 @@ resource "aws_route_table_association" "main" {
 resource "aws_vpc_endpoint" "s3" {
   vpc_id            = aws_vpc.main.id
   service_name      = "com.amazonaws.${var.region}.s3"
-  vpc_endpoint_type = "Gateway"
+  vpc_endpoint_type = var.s3_endpoint_type
 
   route_table_ids = [
     for name, table in var.route_tables :
