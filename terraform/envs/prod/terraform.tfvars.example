@@ -1,0 +1,180 @@
+region   = "ap-northeast-1"
+vpc_name = "prod-vpc"
+vpc_cidr = "10.1.0.0/16"
+
+# 共通タグ
+common_tags = {
+  Project = "aws-practice"
+  Env     = "prod"
+}
+
+# サブネット
+subnets = {
+  prod-public-a = {
+    cidr_block        = "10.1.0.0/24"
+    availability_zone = "ap-northeast-1a"
+    tier              = "public"
+    route_table_name  = "prod-rt-public"
+  }
+
+  prod-app-a = {
+    cidr_block        = "10.1.1.0/24"
+    availability_zone = "ap-northeast-1a"
+    tier              = "app"
+    route_table_name  = "prod-rt-app-a"
+  }
+
+  prod-db-a = {
+    cidr_block        = "10.1.2.0/24"
+    availability_zone = "ap-northeast-1a"
+    tier              = "db"
+    route_table_name  = "prod-rt-db"
+  }
+
+  prod-public-c = {
+    cidr_block        = "10.1.10.0/24"
+    availability_zone = "ap-northeast-1c"
+    tier              = "public"
+    route_table_name  = "prod-rt-public"
+  }
+
+  prod-app-c = {
+    cidr_block        = "10.1.11.0/24"
+    availability_zone = "ap-northeast-1c"
+    tier              = "app"
+    route_table_name  = "prod-rt-app-c"
+  }
+
+  prod-db-c = {
+    cidr_block        = "10.1.12.0/24"
+    availability_zone = "ap-northeast-1c"
+    tier              = "db"
+    route_table_name  = "prod-rt-db"
+  }
+}
+
+# インターネットゲートウェイ
+igw_name = "prod-igw"
+
+# NATゲートウェイ
+enable_nat_gateway = true
+
+nat_gateways = {
+  prod-nat-a = "prod-public-a"
+  prod-nat-c = "prod-public-c"
+}
+
+# デフォルトルート
+default_route_cidr = "0.0.0.0/0"
+
+# ルートテーブル
+route_tables = {
+  prod-rt-public = {
+    route_type  = "igw"
+    s3_endpoint = false
+  }
+
+  prod-rt-app-a = {
+    route_type       = "nat"
+    nat_gateway_name = "prod-nat-a"
+    s3_endpoint      = true
+  }
+
+  prod-rt-app-c = {
+    route_type       = "nat"
+    nat_gateway_name = "prod-nat-c"
+    s3_endpoint      = true
+  }
+
+  prod-rt-db = {
+    route_type  = "local"
+    s3_endpoint = false
+  }
+}
+
+# セキュリティグループ
+security_groups = {
+  sg-alb    = "prod-sg-alb"
+  sg-app    = "prod-sg-app"
+  sg-db     = "prod-sg-db"
+  sg-lambda = "prod-sg-lambda"
+}
+
+# セキュリティグループの通信ルール
+security_group_rules = {
+  alb-https = {
+    direction      = "ingress"
+    security_group = "sg-alb"
+    port           = 443
+    cidr_ipv4      = "0.0.0.0/0"
+  }
+
+  alb-http = {
+    direction      = "ingress"
+    security_group = "sg-alb"
+    port           = 80
+    cidr_ipv4      = "0.0.0.0/0"
+  }
+
+  app-from-alb = {
+    direction      = "ingress"
+    security_group = "sg-app"
+    port           = 443
+    referenced_sg  = "sg-alb"
+  }
+
+  db-from-app = {
+    direction      = "ingress"
+    security_group = "sg-db"
+    port           = 3306
+    referenced_sg  = "sg-app"
+  }
+
+  db-from-lambda = {
+    direction      = "ingress"
+    security_group = "sg-db"
+    port           = 3306
+    referenced_sg  = "sg-lambda"
+  }
+
+  alb-to-app = {
+    direction      = "egress"
+    security_group = "sg-alb"
+    port           = 443
+    referenced_sg  = "sg-app"
+  }
+
+  app-to-db = {
+    direction      = "egress"
+    security_group = "sg-app"
+    port           = 3306
+    referenced_sg  = "sg-db"
+  }
+
+  app-https = {
+    direction      = "egress"
+    security_group = "sg-app"
+    port           = 443
+    cidr_ipv4      = "0.0.0.0/0"
+  }
+
+  lambda-to-db = {
+    direction      = "egress"
+    security_group = "sg-lambda"
+    port           = 3306
+    referenced_sg  = "sg-db"
+  }
+
+  lambda-https = {
+    direction      = "egress"
+    security_group = "sg-lambda"
+    port           = 443
+    cidr_ipv4      = "0.0.0.0/0"
+  }
+}
+
+# NATゲートウェイの種類
+nat_gateway_type = "public"
+
+# S3 VPCエンドポイントの種類
+s3_endpoint_type = "Gateway"
